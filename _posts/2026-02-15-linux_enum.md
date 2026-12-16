@@ -50,6 +50,16 @@ cat /etc/sudoers
 last -n 5           # show last 5 logins
 ```
 
+## File Permissions Review
+use builtins tools only.
+```bash
+for e in "/etc/passwd:root:root:rw-r--r--" "/etc/shadow:root:shadow:rw-r-----" "/etc/group:root:root:rw-r--r--" "/etc/gshadow:root:shadow:rw-r-----" "/etc/sudoers:root:root:r--r-----" "/etc/ssh/sshd_config:root:root:rw-------" "/root:root:root:rwx------" "/root/.ssh:root:root:rwx------" "/etc/security/opasswd:root:root:rw-------"; do p=${e%%:*}; t=${e#*:}; u=${t%%:*}; t=${t#*:}; g=${t%%:*}; m=${t#*:}; set -- $(command ls -ld "$p" 2>/dev/null); if [ $# -eq 0 ]; then echo "MISSING  $p"; else x=${1#?}; x=${x%.}; x=${x%+}; x=${x%@}; [ "$3" = "$u" ] && [ "$4" = "$g" ] && [ "$x" = "$m" ] && echo "OK   $p ($3:$4:$x)" || echo "BAD  $p  expected=$u:$g:$m  actual=$3:$4:$x"; fi; done
+```
+use tools like `stat, awk, sed, grep, find, or cut`.
+```bash
+for e in "/etc/passwd:root:root:644" "/etc/shadow:root:shadow:640" "/etc/group:root:root:644" "/etc/gshadow:root:shadow:640" "/etc/sudoers:root:root:440" "/etc/ssh/sshd_config:root:root:600" "/root:root:root:700" "/root/.ssh:root:root:700" "/etc/security/opasswd:root:root:600" $(printf "/etc/ssh/ssh_host_%s_key:root:root:600 " rsa ecdsa ed25519); do IFS=: read -r p u g m <<<"$e"; a=$(stat -c '%U:%G:%a' "$p" 2>/dev/null); [ "$a" = "$u:$g:$m" ] && echo "OK   $p ($a)" || echo "BAD  $p  expected=$u:$g:$m  actual=${a:-MISSING}"; done
+```
+
 
 # Processes & Runtime
 ```bash
