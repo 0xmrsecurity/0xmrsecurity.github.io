@@ -458,7 +458,9 @@ adsense -d google.local -u user -p 'password' --dc $IP --ldaps
 
 ### Usage
 ```bash
-crawlofduty -d $DOMAIN -u USER -p 'PASS' -i $DOMAIN   [-s <Share_Name> --yolo]
+crawlofduty -d $DOMAIN -u USER -p 'PASS' -i $DOMAIN
+crawlofduty -u '$USER' -p '$PASS' -d $DOMAIN -r -k --target-ip $FQDN --show
+crawlofduty -u '$USER' -p '$PASS' -d $DOMAIN -r -k --target-ip $FQDN --yolo
 ```
 </details>
 
