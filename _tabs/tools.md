@@ -433,3 +433,45 @@ manspider $IP -e ps1 psm1 bat cmd sh bash zsh py rb pl vbs js ts -c passw passwo
 ```
 
 </details>
+
+
+<details>
+<summary><strong>🫍 ADSense</strong></summary>
+
+- Map Important thinks in AD.
+
+**Repo link:** [ADSense](https://github.com/investigato/ADSense)
+
+### Usage
+```bash
+adsense -d google.local -u user -p 'password' --dc $IP
+adsense -d google.local -u user -p 'password' --dc $IP --ldaps
+```
+</details>
+
+<details>
+<summary><strong>🤖 Crawlofduty</strong></summary>
+
+- Map Important thinks in AD shares.
+
+**Repo link:** [crawlofduty](https://github.com/investigato/crawlofduty)
+
+### Usage
+```bash
+crawlofduty -d $DOMAIN -u USER -p 'PASS' -i $DOMAIN   [-s <Share_Name> --yolo]
+```
+</details>
+
+<details>
+<summary><strong>🐕‍🦺 GriffonAD</strong></summary>
+
+- Map bloodhound data.
+
+**Repo link:** [GriffonAD](https://github.com/shellinvictus/GriffonAD)
+
+### Usage
+```bash
+griffon *.json
+griffon bloodhound.zip
+```
+</details>
