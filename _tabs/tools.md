@@ -94,6 +94,7 @@ $${varClient}=New-Object System.Net.Sockets.TCPClient("${ip}",${port});$${varStr
 
 </details>
 
+
 <details>
 <summary><strong>🌐 IOXIDResolver</strong></summary>
 
@@ -110,6 +111,7 @@ python3 IOXIDResolver.py -t 192.168.xx.xx
 
 </details>
 
+
 <details>
 <summary><strong>🥅 NetSpray</strong></summary>
 
@@ -123,6 +125,7 @@ NetSpray <protocols|all> <targets> -u <username> [-p <password> | -H <hash>]
 ```
 
 </details>
+
 
 <details>
 <summary><strong>🌐 username-anarchy </strong></summary>
@@ -147,6 +150,7 @@ Usage: ./GenUser_list.sh -i input_user.lst
 ```
 
 </details>
+
 
 <details>
 <summary><strong>🌐 KeyTabExtract</strong></summary>
@@ -176,6 +180,7 @@ python3 KeyTabExtract.py /path/to/krb5.keytab
 
 </details>
 
+
 <details>
 <summary><strong>🌐 trufflehog</strong></summary>
 
@@ -189,6 +194,7 @@ trufflehog file://$(pwd)   # It scan the current Directory for Git leaks....
 ```
 
 </details>
+
 
 <details>
 <summary><strong>🌐 PCredz && netcredz</strong></summary>
@@ -215,6 +221,7 @@ python3 netcredz -f capture.pcap
 ```
 
 </details>
+
 
 <details>
 <summary><strong>🚈 silph.exe</strong></summary>
@@ -267,6 +274,7 @@ NL$KM: 0x8dd28e6754cxxxxxxx953b95b46a2b366
 
 </details>
 
+
 <details>
 <summary><strong>🐒 Ip2cloud & ip2provider</strong></summary>
 
@@ -286,6 +294,7 @@ echo $IP | ip2cloud
 ```
 
 </details>
+
 
 <details>
 <summary><strong>⛷️ cloudfox</strong></summary>
@@ -310,6 +319,7 @@ cloudfox aws --profile <Profile Name> all-checks
 
 </details>
 
+
 <details>
 <summary><strong>☁️ pmapper</strong></summary>
 
@@ -332,6 +342,8 @@ pmapper --account 950639281904 visualize --filetype svg
 
 </details>
 
+
+
 <details>
 <summary><strong>💀 dsnap</strong></summary>
 
@@ -353,6 +365,7 @@ dsnap --profile <profileName> --region <awsRegion> get <snapshot id>
 ```
 
 </details>
+
 
 <details>
 <summary><strong>⛷️ Snyk && OpenGrep</strong></summary>
@@ -384,6 +397,8 @@ opengrep scan --config p/javascript file.js
 ```
 
 </details>
+
+
 
 <details>
 <summary><strong>🕷️ MANSPIDER</strong></summary>
